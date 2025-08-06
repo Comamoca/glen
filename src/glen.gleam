@@ -147,7 +147,7 @@ pub fn convert_response(res: Response) -> conversation.JsResponse {
 @external(javascript, "./glen.ffi.mjs", "identity")
 fn ws_body_to_response(body: ws.WebsocketBody) -> JsResponse
 
-@external(javascript, "./glen.ffi.mjs", "stream_file")
+@external(javascript, "./glen.ffi.node.mjs", "stream_file")
 fn do_file_stream(path: String) -> Result(JsReadableStream, Nil)
 
 fn file_stream(path: String, status: Int) -> #(conversation.ResponseBody, Int) {
@@ -511,7 +511,7 @@ fn remove_preceeding_slashes(path: String) -> String {
   }
 }
 
-@external(javascript, "./glen.ffi.mjs", "file_exists")
+@external(javascript, "./glen.ffi.node.mjs", "file_exists")
 fn file_exists(path: String) -> Bool
 
 /// Middleware for serving up static files from a directory under a path prefix.
